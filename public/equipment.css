@@ -1,0 +1,73 @@
+/**
+ * Styles of the equipment listing page. Loaded after styles.css.
+ */
+
+/* Collapsible categories: "Reservable" and "On the premises only".
+   Each is a <details> element; its <summary> holds the category title. */
+.category {
+  width: 100%;
+}
+
+.category-summary {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* Own arrow instead of the browser's marker, so it lines up with the title */
+.category-summary::-webkit-details-marker {
+  display: none;
+}
+
+.category-summary::before {
+  content: "▸";
+  display: inline-block;
+  padding-left: 32px;
+  font-size: 28px;
+  color: var(--primary-color);
+  transition: transform 0.2s ease;
+}
+
+.category[open] > .category-summary::before {
+  transform: rotate(90deg);
+}
+
+.category-summary:hover .category-title {
+  text-decoration: underline;
+}
+
+/* The title sits next to the arrow, so less padding on the left */
+.category-title {
+  padding-left: 16px;
+}
+
+.category-count {
+  font-weight: 400;
+}
+
+/* Location headings inside a category are one step smaller than the category title */
+.location-title {
+  font-size: 24px;
+}
+
+@media (max-width: 812px) {
+  .category-summary::before {
+    padding-left: 16px;
+    font-size: 22px;
+  }
+
+  .category-title {
+    padding-left: 12px;
+  }
+
+  .location-title {
+    font-size: 20px;
+  }
+}
+
+/* Logo link back to the start view; flex keeps the image from gaining a baseline gap */
+.header-home {
+  display: flex;
+  align-items: center;
+}
